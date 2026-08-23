@@ -349,56 +349,7 @@ faqItems.forEach(item => {
     });
 });
 
-// --- INTERACTIVE CALCULATOR ---
-const calcService = document.getElementById('calc-service');
-const calcQty = document.getElementById('calc-qty');
-const qtyContainer = document.getElementById('qty-container');
-const calcTotal = document.getElementById('calc-total');
-const calcNotice = document.getElementById('calc-notice');
 
-function updateCalculator() {
-    if (!calcService) return;
-    
-    const serviceValue = parseInt(calcService.value);
-    const qty = parseInt(calcQty.value) || 1;
-    let total = 0;
-    
-    if (calcNotice) calcNotice.style.display = 'none';
-
-    if (serviceValue === 0) {
-        qtyContainer.style.display = 'none';
-        total = 0;
-    } else {
-        // Single unit services (no quantity selector)
-        if ([4199, 6999, 7999, 8499].includes(serviceValue)) {
-            qtyContainer.style.display = 'none';
-            total = serviceValue;
-        } else {
-            qtyContainer.style.display = 'block';
-            total = serviceValue * qty;
-        }
-    }
-
-    gsap.to(calcTotal, {
-        innerHTML: total,
-        duration: 0.5,
-        snap: { innerHTML: 1 },
-        onUpdate: function() {
-            if(calcTotal) calcTotal.innerHTML = Number(Math.ceil(calcTotal.innerHTML)).toLocaleString('en-IN');
-        }
-    });
-}
-
-if(calcService) {
-    calcService.addEventListener('change', () => {
-        calcQty.value = 1;
-        updateCalculator();
-    });
-}
-
-if(calcQty) {
-    calcQty.addEventListener('input', updateCalculator);
-}
 
 // --- WHATSAPP CONTACT FORM ---
 const contactForm = document.getElementById('contact-form');
